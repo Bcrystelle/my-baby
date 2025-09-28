@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Mushroom</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to right, #5ad0e4, #005bbb);
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      display: flex;
+      gap: 20px;
+    }
+
+    .box {
+      width: 300px;
+      height: 300px;
+      background: rgb(194, 218, 255);
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+      position: relative;
+    }
+
+    .box img {
+      width: 160px;
+      height: 150px;
+      cursor: pointer;
+    }
+
+    /* Floating Hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 24px;
+      color: red;
+      animation: floatUp 5s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* Popup / Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      text-align: center;
+      position: relative;
+    }
+    .modal-content img,
+    .modal-content video {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+    .close {
+      cursor: pointer;
+      color: red;
+      font-weight: bold;
+      position: absolute;
+      right: 10px;
+      top: 5px;
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="box">
+      <img src="img/l.png" alt="Chat" onclick="showLetter('img/letter.png')">
+    </div>
+    <div class="box">
+      <img src="img/cp.png" alt="Cassette" onclick="showLetter('vid/blue.mp4')">
+    </div>
+    <div class="box">
+      <img src="img/gift.png" alt="Gift" onclick="showLetter('vid/flower.mp4')">
+    </div>
+  </div>
+
+  <!-- Single Modal -->
+  <div id="myModal" class="modal" onclick="closeModal(event)">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal(event)">&times;</span>
+      <div id="letterContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    function showLetter(fileSrc) {
+      const container = document.getElementById("letterContainer");
+      container.innerHTML = ""; // clear previous content
+
+      if (fileSrc.endsWith(".mp4")) {
+        // Show video
+        const video = document.createElement("video");
+        video.src = fileSrc;
+        video.controls = true;
+        video.autoplay = true;
+        video.style.maxWidth = "100%";
+        container.appendChild(video);
+      } else {
+        // Show image
+        const img = document.createElement("img");
+        img.src = fileSrc;
+        img.style.maxWidth = "100%";
+        container.appendChild(img);
+      }
+
+      document.getElementById("myModal").style.display = "flex";
+    }
+
+    function closeModal(event) {
+      if (event.target.classList.contains("modal") || event.target.classList.contains("close")) {
+        document.getElementById("myModal").style.display = "none";
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>

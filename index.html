@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Mushroom</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(90deg, #4fd1c5, #2563eb);
+      color: white;
+      overflow: hidden;
+    }
+
+    .hidden { display: none; }
+    .screen { text-align: center; }
+
+    h1 {
+      font-size: 2.5rem;
+      text-shadow: 1px 1px 2px #00000033;
+    }
+
+    /* Progress bar */
+    .progress-bar {
+      width: 300px;
+      height: 20px;
+      border-radius: 10px;
+      background: white;
+      margin: 20px auto;
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #60a5fa, #2563eb);
+      border-radius: 10px;
+      transition: width 0.3s;
+    }
+    .mushroom {
+      position: absolute;
+      top: -5px;
+      left: 0;
+      transition: left 0.3s;
+      width: 30px;
+    }
+
+    /* Button */
+    button {
+      background: linear-gradient(90deg, #a7f3d0, #60a5fa);
+      border: none;
+      padding: 15px 30px;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: #1e3a8a;
+      box-shadow: 0px 4px 6px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease;
+    }
+    button:hover { transform: scale(1.05); }
+
+    /* Keypad screen */
+    .keypad-container {
+      background: rgba(255,255,255,0.2);
+      padding: 20px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+    .keypad-input {
+      width: 200px;
+      height: 40px;
+      font-size: 1.5rem;
+      text-align: center;
+      margin-bottom: 15px;
+      border: 2px solid white;
+      border-radius: 10px;
+      background: transparent;
+      color: white;
+      letter-spacing: 5px;
+    }
+    .keypad {
+      text-align: center;
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 15px;
+      justify-content: center;
+    }
+    .key {
+      width: 60px;
+      height: 50px;
+      border-radius: 10px;
+      border: 2px solid #1e3a8a;
+      background: transparent;
+      color: #1e3a8a;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .key:hover {
+      background: rgba(255,255,255,0.3);
+    }
+    
+@keyframes pandaBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px); /* how high it bounces */
+  }
+}
+
+.panda {
+  display: block;
+  margin: 0 auto -10px auto;
+  width: 80px;
+  animation: pandaBounce 2s ease-in-out infinite;
+}
+
+/* Green success glow */
+.success {
+  border-color: #4ade80;
+  box-shadow: 0 0 15px #4ade80;
+  animation: bounce 0.5s;
+}
+
+/* Bounce animation */
+@keyframes bounce {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.1); }
+  50%  { transform: scale(0.95); }
+  70%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+
+/* Shake animation */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+.shake {
+  animation: shake 0.3s;
+  border-color: #ff4d4d;
+  box-shadow: 0 0 10px #ff4d4d;
+}
+
+    
+  </style>
+</head>
+<body>
+  <!-- Screen 1 -->
+  <div class="screen" id="screen1">
+    <h1>Hi, Baby</h1>
+  </div>
+
+  <!-- Screen 2 -->
+  <div class="screen hidden" id="screen2">
+    <h1>Loading....</h1>
+    <div class="progress-bar">
+      <div class="progress-fill" id="fill"></div>
+      <img src="img/j.png" alt="mushroom" class="mushroom" id="mushroom">
+    </div>
+  </div>
+
+  <!-- Screen 3 -->
+  <div class="screen hidden" id="screen3">
+    <h1>My Baby</h1>
+    <button id="enterBtn">Enter the Special code</button>
+  </div>
+
+  <!-- Screen 4 (Keypad) -->
+  <div class="screen hidden" id="screen4">
+    <div class="keypad-container">
+      <img src="img/d.png" class="panda" alt="panda">
+      <input type="password" id="passwordInput" class="keypad-input" readonly>
+      <div class="keypad">
+        <button class="key">1</button>
+        <button class="key">2</button>
+        <button class="key">3</button>
+        <button class="key">4</button>
+        <button class="key">5</button>
+        <button class="key">6</button>
+        <button class="key">7</button>
+        <button class="key">8</button>
+        <button class="key">9</button>
+        <button class="key">#</button>
+        <button class="key">0</button>
+        <button class="key">X</button>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <script>
+    // Step 1: Screen 1 → Screen 2
+    setTimeout(() => {
+      document.getElementById("screen1").classList.add("hidden");
+      document.getElementById("screen2").classList.remove("hidden");
+
+      let progress = 0;
+      let fill = document.getElementById("fill");
+      let mushroom = document.getElementById("mushroom");
+      let interval = setInterval(() => {
+        progress += 2;
+        fill.style.width = progress + "%";
+        mushroom.style.left = `calc(${progress}% - 20px)`;
+        if (progress >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            document.getElementById("screen2").classList.add("hidden");
+            document.getElementById("screen3").classList.remove("hidden");
+          }, 500);
+        }
+      }, 100);
+    }, 2000);
+
+    // Step 2: Button → Screen 4
+    document.getElementById("enterBtn").addEventListener("click", () => {
+      document.getElementById("screen3").classList.add("hidden");
+      document.getElementById("screen4").classList.remove("hidden");
+    });
+
+    // Step 3: Keypad logic
+  const passwordInput = document.getElementById("passwordInput");
+  const keys = document.querySelectorAll(".key");
+  const secretcode = "081525"; // your pin
+
+  keys.forEach(key => {
+    key.addEventListener("click", () => {
+      if (key.textContent === "X") {
+        // delete last digit
+        passwordInput.value = passwordInput.value.slice(0, -1);
+      } else if (key.textContent !== "#") {
+        // add pressed number
+        passwordInput.value += key.textContent;
+      }
+
+      // Check if full code entered
+      if (passwordInput.value.length === secretcode.length) {
+        if (passwordInput.value === secretcode) {
+          alert("Unlocked! ❤️");
+          passwordInput.classList.add("success");
+           setTimeout(() => {
+          passwordInput.classList.remove("success");
+          window.location.href = "mush1.html"; // go to your page
+            }, 800); 
+      
+        } else {
+          alert("Wrong Pin ❌");
+          passwordInput.value = "";
+          passwordInput.classList.add("shake");
+           setTimeout(() => {
+          passwordInput.classList.remove("shake");
+          passwordInput.value = "";
+          }, 500);
+        }
+      }
+    });
+  });
+  </script>
+</body>
+</html>
